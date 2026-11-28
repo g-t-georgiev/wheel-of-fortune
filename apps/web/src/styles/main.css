@@ -306,7 +306,7 @@ a:focus-visible {
   display: flex;
   flex-direction: column;
   gap: 0.5rem;
-  max-height: 250px;
+  max-height: 140px;
   overflow-y: auto;
 }
 
