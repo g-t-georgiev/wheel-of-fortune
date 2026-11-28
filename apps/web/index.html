@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Wheel of Fortune</title>
+  <meta name="description" content="Interactive Canvas 2D Wheel of Fortune game with custom PixiJS-like rendering engine, Free Spins bonus rounds, and session-aware game API." />
+  <meta property="og:title" content="Wheel of Fortune" />
+  <meta property="og:description" content="Interactive Canvas 2D Wheel of Fortune game with custom PixiJS-like rendering engine and TypeScript API." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Outfit:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="top-bar">
+      <a href="/" class="brand-mark">Wheel of Fortune</a>
+
+      <nav class="top-nav" aria-label="Game controls">
+        <button id="rules-btn" type="button" class="nav-link-btn">Rules</button>
+        <button id="mute-btn" type="button" class="nav-link-btn" aria-pressed="true">Sound: On</button>
+      </nav>
+
+      <div class="top-actions">
+        <button id="reset-btn" type="button" class="btn-secondary">New Game</button>
+      </div>
+    </header>
+
+    <main class="game-layout">
+      <section class="wheel-stage-panel" aria-label="Wheel arena">
+        <div class="stage-header">
+          <p id="status-banner" class="status-banner" data-tone="neutral" aria-live="polite">
+            Loading wheel...
+          </p>
+          <p id="free-spins-banner" class="free-spins-banner" hidden aria-live="polite"></p>
+        </div>
+
+        <div id="wheel-canvas-host" class="wheel-canvas-host"></div>
+
+        <div class="stage-footer">
+          <p id="hover-preview" class="hover-preview">
+            Hover any wheel wedge to inspect its prize
+          </p>
+          <button id="spin-btn" type="button" class="btn-primary">Spin Wheel</button>
+        </div>
+      </section>
+
+      <aside class="hud-sidebar" aria-label="Game scoreboard and history">
+        <section class="hud-card" aria-label="Scoreboard">
+          <h2 class="section-heading">Session Summary</h2>
+          <div class="metrics-grid">
+            <div class="metric-cell">
+              <span class="metric-label">Balance</span>
+              <strong id="balance-value" class="metric-value tabular-nums">$0</strong>
+            </div>
+            <div class="metric-cell">
+              <span class="metric-label">Last Win</span>
+              <strong id="last-win-value" class="metric-value tabular-nums">$0</strong>
+            </div>
+            <div class="metric-cell">
+              <span class="metric-label">Best Spin</span>
+              <strong id="best-win-value" class="metric-value tabular-nums">$0</strong>
+            </div>
+            <div class="metric-cell">
+              <span class="metric-label">10-Spin Cycle</span>
+              <strong id="cycle-progress-value" class="metric-value tabular-nums">0 / 10</strong>
+            </div>
+          </div>
+        </section>
+
+        <section class="hud-card history-card" aria-label="Spin history">
+          <h2 class="section-heading">Recent Spins</h2>
+          <ul id="history-list" class="history-list"></ul>
+        </section>
+
+        <section class="hud-card" aria-label="Prize legend">
+          <h2 class="section-heading">Wheel Sectors</h2>
+          <div id="sector-legend" class="sector-legend"></div>
+        </section>
+      </aside>
+    </main>
+  </div>
+
+  <div id="rules-modal" class="modal-backdrop" hidden role="dialog" aria-modal="true" aria-labelledby="rules-modal-title">
+    <div class="modal-panel">
+      <div class="modal-header">
+        <h2 id="rules-modal-title" class="modal-title">How to Play</h2>
+        <button id="rules-close-btn" type="button" class="btn-secondary">Close</button>
+      </div>
+      <div class="modal-body">
+        <p>Click the center <strong>SPIN</strong> hub, press <strong>Spin Wheel</strong>, or hit <strong>Space</strong> to spin the wheel clockwise for 5 seconds.</p>
+        <ul class="rules-list">
+          <li><strong>10-Spin Cycle:</strong> Every 10 regular spins includes 3 landings on $1,000 and 2 landings on $1,500, never consecutively.</li>
+          <li><strong>Free Spins:</strong> Landing on <strong>FREE SPINS</strong> awards 3 automatic bonus spins played back-to-back with a combined bonus summary.</li>
+          <li><strong>2X Bonus:</strong> Doubles your current session balance (minimum $400 payout).</li>
+          <li><strong>Bankrupt:</strong> Resets your current session balance to $0.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="/src/main.ts"></script>
+</body>
+</html>

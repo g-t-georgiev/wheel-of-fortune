@@ -1,16 +1,30 @@
 {
   "name": "wheel-of-fortune",
+  "version": "2.0.0",
   "private": true,
-  "version": "0.0.0",
+  "description": "Wheel of Fortune interactive Canvas 2D game with custom PixiJS-like rendering engine and TypeScript Express API monorepo",
   "type": "module",
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
   "scripts": {
-    "dev": "vite",
-    "build": "tsc && vite build",
-    "preview": "vite preview",
-    "ts-check": "tsc --noEmit"
+    "dev": "tsx watch apps/api/src/server.ts",
+    "build": "npm run build --workspace=packages/shared && npm run build --workspace=apps/web && npm run build --workspace=apps/api",
+    "start": "NODE_ENV=production node apps/api/dist/server.js",
+    "lint": "tsc -b && oxlint",
+    "fmt": "oxfmt --write"
+  },
+  "dependencies": {
+    "@types/express": "^5.0.6",
+    "@types/node": "^26.6.11",
+    "express": "^5.3.0",
+    "tsx": "^4.23.15",
+    "typescript": "^7.0.2",
+    "vite": "^8.4.0"
   },
   "devDependencies": {
-    "typescript": "~5.9.3",
-    "vite": "^7.2.2"
+    "oxfmt": "^0.80.0",
+    "oxlint": "^1.95.0"
   }
 }

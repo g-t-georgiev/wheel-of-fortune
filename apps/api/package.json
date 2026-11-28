@@ -1,0 +1,14 @@
+{
+  "name": "@wheel/api",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "main": "./dist/server.js",
+  "scripts": {
+    "dev": "tsx watch src/server.ts",
+    "build": "tsc -b"
+  },
+  "dependencies": {
+    "@wheel/shared": "*"
+  }
+}

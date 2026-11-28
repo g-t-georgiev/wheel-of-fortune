@@ -1,17 +1,21 @@
-# Task
+# Task 
 *Task description as it was given to me:*
 
-Create a prize wheel type of game like the "Wheel of Fortune, with defined number of sectors (14-18).
-Upon clicking the "Spin" button, the wheel starts to spin in clockwise direction (duration lasts ~5 sec.). After that the prize win is displayed on screen.
+Създаване на колело на късмета, с определен брой сектори /14-18/.
+При натискане на бутон "Старт", колелото започва да се върти по посока
+на часовниковата стрелка /въртенето да продължи около 5 сек./. След това
+да изкара печалбата на играча.
 
-## Behavior
-1. For every 10 spins, the wheel should stop 3 times on the same sector and 2 times on another, while also keeping those repetitive sector stops spaced out from each other (not in consecutive spins).
+1. При 10 завъртания на колелото то трябва да спре 3 пъти на един конкретен
+сектор и 2 пъти в друг сектор, като не трябва да спира два последователни пъти в тези сектори два сектора.
 
-2. Introduce free spins sector, which gives the player 3 spins, which start and resolve entirely automatically without player interaction. When all free spins have completed, show the accumulated win on screen.
+2. Да има сектор "FreeSpins", при попадането в който, играча
+получава 3 завъртания на колелото, които трябва да се стартират и изиграят автоматично без интеракция от страна
+на играча. Да се изведе общата стойност на печалба от FreeSpins, след приключването на последното автоматично завъртане.
 
-## Project, tech stack and description
+# Project setup and description
 
-The projects stack includes HTML, CSS and TypeScript.
+The projects stack includes HTML, CSS and Javascript.
 
 The project uses a custom code only, written by me, e.g., handling HTTP requests and animations, by recreating the behavior of the famous RxJS observables. Project file structure and eco system mimics Angular's, by separating component's business logic from external dependencies introducing services. Currently only one component exists, although the play button could be separated into a component of its own.
 
