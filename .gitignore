@@ -1,2 +1,8 @@
 # vscode
 .vscode/
+
+# dependencies & build outputs
+node_modules/
+dist/
+**/dist/
+*.tsbuildinfo

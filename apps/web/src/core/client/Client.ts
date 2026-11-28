@@ -1,3 +1,4 @@
+import { GameEngine } from '@wheel/shared';
 import { RequestType, type RoundRequestData, type RoundResponseData } from './types';
 
 const SESSION_STORAGE_KEY = 'wof_session_id';
@@ -33,32 +34,55 @@ export interface ClientWrapper {
 
 export class Client implements ClientWrapper {
   private roundDataPromise?: Promise<RoundResponseData<RequestType.Spin>>;
+  private localEngine: GameEngine | null = null;
+  private useStaticFallback = import.meta.env.VITE_STATIC_MODE === 'true';
 
   async request<T extends RequestType>(
     type: T,
     _params?: RoundRequestData<T>
   ): Promise<RoundResponseData<T>> {
     const sessionId = getOrCreateSessionId();
+
+    if (this.useStaticFallback) {
+      return this.executeLocal(type, sessionId);
+    }
+
     const { url, method } = this.resolveEndpoint(type);
 
-    const response = await fetch(url, {
-      method,
-      headers: {
-        'Content-Type': 'application/json',
-        'x-session-id': sessionId,
-      },
-    });
+    try {
+      const response = await fetch(url, {
+        method,
+        headers: {
+          'Content-Type': 'application/json',
+          'x-session-id': sessionId,
+        },
+      });
 
-    if (!response.ok) {
-      const errorText = await response.text().catch(() => '');
-      throw new Error(`API ${method} ${url} failed (${response.status}): ${errorText || response.statusText}`);
-    }
+      if (response.status === 404 || response.status === 405) {
+        this.useStaticFallback = true;
+        return this.executeLocal(type, sessionId);
+      }
 
-    const payload = (await response.json()) as RoundResponseData<T> & { sessionId?: string };
-    if (payload.sessionId) {
-      saveSessionId(payload.sessionId);
+      if (!response.ok) {
+        const errorText = await response.text().catch(() => '');
+        throw new Error(
+          `API ${method} ${url} failed (${response.status}): ${errorText || response.statusText}`
+        );
+      }
+
+      const payload = (await response.json()) as RoundResponseData<T> & { sessionId?: string };
+      if (payload.sessionId) {
+        saveSessionId(payload.sessionId);
+      }
+      return payload;
+    } catch (err) {
+      // Static hosts without an API backend (e.g., GitHub Pages) fall back cleanly
+      if (err instanceof TypeError) {
+        this.useStaticFallback = true;
+        return this.executeLocal(type, sessionId);
+      }
+      throw err;
     }
-    return payload;
   }
 
   requestRoundData(): Promise<RoundResponseData<RequestType.Spin>> {
@@ -75,6 +99,33 @@ export class Client implements ClientWrapper {
       return data;
     } finally {
       this.roundDataPromise = undefined;
+    }
+  }
+
+  private executeLocal<T extends RequestType>(
+    type: T,
+    sessionId: string
+  ): RoundResponseData<T> {
+    if (!this.localEngine) {
+      this.localEngine = new GameEngine();
+    }
+
+    switch (type) {
+      case RequestType.Default: {
+        const data = this.localEngine.getInitData(sessionId);
+        saveSessionId(data.sessionId);
+        return data as RoundResponseData<T>;
+      }
+      case RequestType.Spin: {
+        const data = this.localEngine.playRound(sessionId);
+        saveSessionId(data.sessionId);
+        return data as RoundResponseData<T>;
+      }
+      case RequestType.Reset: {
+        const data = this.localEngine.resetSession(sessionId);
+        saveSessionId(data.sessionId);
+        return data as RoundResponseData<T>;
+      }
     }
   }
 

@@ -28,32 +28,35 @@ jobs:
 
       # 2️⃣ Setup Node.js
       - name: Setup Node.js
-        uses: actions/setup-node@v3
+        uses: actions/setup-node@v4
         with:
           node-version: '24'
-          cache: 'npm'
 
       # 3️⃣ Install dependencies
       - name: Install dependencies
         run: npm install
 
-      # 4️⃣ TypeScript type check
-      - name: Type check
-        run: npx tsc --noEmit
+      # 4️⃣ TypeScript type check & lint across workspaces
+      - name: Type check & lint
+        run: npm run lint
 
-      # 5️⃣ Build Vite project
-      - name: Build
-        run: npm run build
-
-      # 6️⃣ Configure GitHub Pages
+      # 5️⃣ Configure GitHub Pages (provides base_path for Vite subpath)
       - name: Setup GitHub Pages
+        id: pages
         uses: actions/configure-pages@v4
 
-      # 7️⃣ Upload artifact (Vite output)
+      # 6️⃣ Build Vite project (and workspace shared package)
+      - name: Build
+        env:
+          VITE_BASE_PATH: ${{ steps.pages.outputs.base_path }}/
+          VITE_STATIC_MODE: 'true'
+        run: npm run build
+
+      # 7️⃣ Upload artifact (Vite output in apps/web/dist)
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v4
         with:
-          path: ./dist
+          path: ./apps/web/dist
 
       # 8️⃣ Deploy to GitHub Pages
       - name: Deploy to GitHub Pages
