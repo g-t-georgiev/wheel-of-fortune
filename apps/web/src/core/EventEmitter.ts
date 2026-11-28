@@ -3,6 +3,9 @@ type EventHandler = {
   handler: (...args: any[]) => any;
 };
 
+const noopCleanup = (): boolean => false;
+const noopCancel = (): void => {};
+
 export type RevocablePromise<T = unknown[]> = {
   promise: Promise<T>;
   cancel: (reason?: string) => void;
@@ -20,7 +23,7 @@ export class EventEmitter {
   }
 
   once(event: string, handler: EventHandler['handler'], context?: unknown): () => boolean {
-    let cleanup: () => boolean = () => false;
+    let cleanup: () => boolean = noopCleanup;
     const wrapper = (...args: any[]) => {
       cleanup();
       handler.apply(context, args);
@@ -30,7 +33,7 @@ export class EventEmitter {
   }
 
   waitForEvent<T = unknown[]>(event: string): RevocablePromise<T> {
-    let cancelFn: () => void = () => {};
+    let cancelFn: () => void = noopCancel;
     const promise = new Promise<T>((resolve) => {
       cancelFn = this.once(event, (...args) => resolve(args as unknown as T));
     });

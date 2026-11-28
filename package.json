@@ -12,7 +12,7 @@
     "dev": "tsx watch apps/api/src/server.ts",
     "build": "npm run build --workspace=packages/shared && npm run build --workspace=apps/web && npm run build --workspace=apps/api",
     "start": "NODE_ENV=production node apps/api/dist/server.js",
-    "lint": "tsc -b && oxlint",
+    "lint": "tsc -b && oxlint apps packages",
     "fmt": "oxfmt --write"
   },
   "dependencies": {
