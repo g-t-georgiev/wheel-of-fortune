@@ -12,6 +12,7 @@ interface GitBranchRef {
   ref: string;
   name: string;
   commitSha: string;
+  commitAuthor: string;
   commitDate: string;
   commitMessage: string;
 }
@@ -19,7 +20,8 @@ interface GitBranchRef {
 const repoRoot = process.cwd();
 const outputRoot = path.resolve(repoRoot, process.env.GH_PAGES_OUT_DIR ?? '_site');
 const pagesBasePath = (process.env.GH_PAGES_BASE_PATH ?? '').replace(/\/+$/, '');
-const repoName = process.env.GITHUB_REPOSITORY?.split('/')[1] ?? 'Wheel of Fortune';
+const repoSlug = process.env.GITHUB_REPOSITORY ?? 'g-t-georgiev/wheel-of-fortune';
+const repoName = 'Wheel of Fortune';
 
 function runGit(args: string[], cwd: string = repoRoot): string {
   return execFileSync('git', args, { cwd, encoding: 'utf8' }).trim();
@@ -28,7 +30,7 @@ function runGit(args: string[], cwd: string = repoRoot): string {
 function listActiveBranches(): GitBranchRef[] {
   const rawRemote = runGit([
     'for-each-ref',
-    '--format=%(refname:short)|%(objectname:short)|%(committerdate:iso-strict)|%(subject)',
+    '--format=%(refname:short)|%(objectname:short)|%(authorname)|%(committerdate:iso-strict)|%(subject)',
     'refs/remotes/origin',
   ]);
 
@@ -36,12 +38,13 @@ function listActiveBranches(): GitBranchRef[] {
     .split('\n')
     .filter(Boolean)
     .map((line) => {
-      const [ref, commitSha, commitDate, ...msgParts] = line.split('|');
+      const [ref, commitSha, commitAuthor, commitDate, ...msgParts] = line.split('|');
       const name = ref.replace(/^origin\//, '');
       return {
         ref,
         name,
         commitSha,
+        commitAuthor,
         commitDate,
         commitMessage: msgParts.join('|'),
       };
@@ -55,7 +58,7 @@ function listActiveBranches(): GitBranchRef[] {
   // Fallback for local repositories without remote origin refs
   const rawLocal = runGit([
     'for-each-ref',
-    '--format=%(refname:short)|%(objectname:short)|%(committerdate:iso-strict)|%(subject)',
+    '--format=%(refname:short)|%(objectname:short)|%(authorname)|%(committerdate:iso-strict)|%(subject)',
     'refs/heads',
   ]);
 
@@ -63,11 +66,12 @@ function listActiveBranches(): GitBranchRef[] {
     .split('\n')
     .filter(Boolean)
     .map((line) => {
-      const [name, commitSha, commitDate, ...msgParts] = line.split('|');
+      const [name, commitSha, commitAuthor, commitDate, ...msgParts] = line.split('|');
       return {
         ref: name,
         name,
         commitSha,
+        commitAuthor,
         commitDate,
         commitMessage: msgParts.join('|'),
       };
@@ -120,6 +124,7 @@ function buildBranchTree(
         name: branch.name,
         urlPath: `/${urlSlug}`,
         commitSha: branch.commitSha,
+        commitAuthor: branch.commitAuthor,
         commitDate: branch.commitDate,
         commitMessage: branch.commitMessage,
         status: 'ready',
@@ -145,6 +150,7 @@ function buildBranchTree(
         name: branch.name,
         urlPath: `/${urlSlug}`,
         commitSha: branch.commitSha,
+        commitAuthor: branch.commitAuthor,
         commitDate: branch.commitDate,
         commitMessage: branch.commitMessage,
         status: 'ready',
@@ -158,6 +164,7 @@ function buildBranchTree(
       name: branch.name,
       urlPath: `/${urlSlug}`,
       commitSha: branch.commitSha,
+      commitAuthor: branch.commitAuthor,
       commitDate: branch.commitDate,
       commitMessage: branch.commitMessage,
       status: 'ready',
@@ -169,6 +176,7 @@ function buildBranchTree(
       name: branch.name,
       urlPath: `/${urlSlug}`,
       commitSha: branch.commitSha,
+      commitAuthor: branch.commitAuthor,
       commitDate: branch.commitDate,
       commitMessage: branch.commitMessage,
       status: 'failed',
@@ -208,6 +216,7 @@ function main(): void {
   fs.writeFileSync(path.join(outputRoot, 'branches.json'), JSON.stringify(results, null, 2));
 
   const landingHtml = renderLandingPageHtml(results, {
+    repoSlug,
     repoName,
     basePath: pagesBasePath,
     generatedAt: new Date().toISOString(),

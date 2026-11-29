@@ -54,6 +54,7 @@ describe('GitHub Pages multi-branch landing generator', () => {
         name: 'feature/lucky-wheel',
         urlPath: '/feature/lucky-wheel',
         commitSha: '111aaaa',
+        commitAuthor: 'Georgi',
         commitDate: '2026-11-29T10:00:00Z',
         commitMessage: 'feat: polish',
         status: 'ready',
@@ -63,6 +64,7 @@ describe('GitHub Pages multi-branch landing generator', () => {
         name: 'dev',
         urlPath: '/dev',
         commitSha: '222bbbb',
+        commitAuthor: 'Georgi',
         commitDate: '2026-11-28T10:00:00Z',
         commitMessage: 'dev build',
         status: 'ready',
@@ -72,6 +74,7 @@ describe('GitHub Pages multi-branch landing generator', () => {
         name: 'main',
         urlPath: '/main',
         commitSha: '333cccc',
+        commitAuthor: 'Georgi',
         commitDate: '2026-11-27T10:00:00Z',
         commitMessage: 'prod build',
         status: 'ready',
@@ -83,13 +86,16 @@ describe('GitHub Pages multi-branch landing generator', () => {
     expect(normalizeBranchPath('/feature/lucky wheel/')).toBe('feature/lucky-wheel');
 
     const html = renderLandingPageHtml(sorted, {
-      repoName: 'wheel-of-fortune',
+      repoSlug: 'g-t-georgiev/wheel-of-fortune',
+      repoName: 'Wheel of Fortune',
       basePath: '/wheel-of-fortune',
     });
 
+    expect(html).toContain('class="branch-list"');
     expect(html).toContain('href="./main/"');
     expect(html).toContain('href="./dev/"');
     expect(html).toContain('href="./feature/lucky-wheel/"');
     expect(html).toContain('<base href="/wheel-of-fortune/" />');
+    expect(html).toContain('/wheel-of-fortune/main/');
   });
 });
