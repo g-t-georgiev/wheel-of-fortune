@@ -1,9 +1,4 @@
-import {
-  SpinActionRegistry,
-  SpinStateId,
-  type SpinAction,
-  type SpinContext,
-} from './SpinActions';
+import { SpinActionRegistry, SpinStateId, type SpinAction, type SpinContext } from './SpinActions';
 import { SpinStateMachine } from './SpinStateMachine';
 
 export class SpinsManager {

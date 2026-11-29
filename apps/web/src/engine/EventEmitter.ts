@@ -1,6 +1,8 @@
 type EventHandler = (...args: any[]) => void;
 
-export class EventEmitter<Events extends Record<string, EventHandler> = Record<string, EventHandler>> {
+export class EventEmitter<
+  Events extends Record<string, EventHandler> = Record<string, EventHandler>,
+> {
   private readonly listeners = new Map<keyof Events, Set<EventHandler>>();
 
   on<K extends keyof Events>(event: K, fn: Events[K]): this {

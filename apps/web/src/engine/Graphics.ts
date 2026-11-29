@@ -51,9 +51,25 @@ export interface DropShadowOptions {
 type PathStep =
   | { type: 'moveTo'; x: number; y: number }
   | { type: 'lineTo'; x: number; y: number }
-  | { type: 'arc'; x: number; y: number; r: number; startAngle: number; endAngle: number; counterclockwise?: boolean }
+  | {
+      type: 'arc';
+      x: number;
+      y: number;
+      r: number;
+      startAngle: number;
+      endAngle: number;
+      counterclockwise?: boolean;
+    }
   | { type: 'quadraticCurveTo'; cpx: number; cpy: number; x: number; y: number }
-  | { type: 'bezierCurveTo'; cp1x: number; cp1y: number; cp2x: number; cp2y: number; x: number; y: number }
+  | {
+      type: 'bezierCurveTo';
+      cp1x: number;
+      cp1y: number;
+      cp2x: number;
+      cp2y: number;
+      x: number;
+      y: number;
+    }
   | { type: 'circle'; x: number; y: number; r: number }
   | { type: 'rect'; x: number; y: number; w: number; h: number }
   | { type: 'roundRect'; x: number; y: number; w: number; h: number; r: number }
@@ -199,7 +215,14 @@ export class Graphics extends DisplayObject {
     return this;
   }
 
-  bezierCurveTo(cp1x: number, cp1y: number, cp2x: number, cp2y: number, x: number, y: number): this {
+  bezierCurveTo(
+    cp1x: number,
+    cp1y: number,
+    cp2x: number,
+    cp2y: number,
+    x: number,
+    y: number
+  ): this {
     this.currentSteps.push({ type: 'bezierCurveTo', cp1x, cp1y, cp2x, cp2y, x, y });
     return this;
   }

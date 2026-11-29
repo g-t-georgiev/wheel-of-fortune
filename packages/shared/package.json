@@ -13,6 +13,6 @@
     }
   },
   "scripts": {
-    "build": "tsc -b"
+    "build": "bun x tsc -b"
   }
 }

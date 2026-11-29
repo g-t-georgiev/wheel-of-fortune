@@ -5,8 +5,8 @@
   "type": "module",
   "main": "./dist/server.js",
   "scripts": {
-    "dev": "tsx watch src/server.ts",
-    "build": "tsc -b"
+    "dev": "bun --watch src/server.ts",
+    "build": "bun x tsc -b"
   },
   "dependencies": {
     "@wheel/shared": "*"

@@ -294,10 +294,7 @@ export class WheelView extends EventEmitter<WheelViewEvents> {
       this.anticipationAuraGfx.visible = false;
     }
 
-    if (
-      this.highlightedSectorIdx !== null &&
-      this.spinsManager.currentState === SpinStateId.IDLE
-    ) {
+    if (this.highlightedSectorIdx !== null && this.spinsManager.currentState === SpinStateId.IDLE) {
       this.winnerGlowTimer += deltaMS * 0.004;
       this.winnerHighlightGfx.alpha = 0.65 + Math.sin(this.winnerGlowTimer) * 0.35;
     }
@@ -472,12 +469,18 @@ export class WheelView extends EventEmitter<WheelViewEvents> {
     });
     this.pedestalGfx.lineStyle(2, 'rgba(254, 243, 199, 0.35)', 1);
     this.pedestalGfx.poly([
-      cx - neckW / 2, topY,
-      cx + neckW / 2, topY,
-      cx + baseW * 0.44, bottomY - 12,
-      cx + baseW * 0.5, bottomY,
-      cx - baseW * 0.5, bottomY,
-      cx - baseW * 0.44, bottomY - 12,
+      cx - neckW / 2,
+      topY,
+      cx + neckW / 2,
+      topY,
+      cx + baseW * 0.44,
+      bottomY - 12,
+      cx + baseW * 0.5,
+      bottomY,
+      cx - baseW * 0.5,
+      bottomY,
+      cx - baseW * 0.44,
+      bottomY - 12,
     ]);
     this.pedestalGfx.endFill();
     this.pedestalGfx.setDropShadow(null);
@@ -583,11 +586,7 @@ export class WheelView extends EventEmitter<WheelViewEvents> {
     }
 
     const speed =
-      state === SpinStateId.ANTICIPATION
-        ? 0.022
-        : state !== SpinStateId.IDLE
-          ? 0.014
-          : 0.0045;
+      state === SpinStateId.ANTICIPATION ? 0.022 : state !== SpinStateId.IDLE ? 0.014 : 0.0045;
     this.bulbPhaseTimer += deltaMS * speed;
     const step = Math.floor(this.bulbPhaseTimer);
 
@@ -796,10 +795,14 @@ export class WheelView extends EventEmitter<WheelViewEvents> {
     this.pointerGfx.beginFill('#DC2626', 1);
     this.pointerGfx.lineStyle(2.5, '#FEF3C7', 0.95);
     this.pointerGfx.poly([
-      0, pointerH,
-      -pointerW * 0.68, 2,
-      0, -pointerW * 0.48,
-      pointerW * 0.68, 2,
+      0,
+      pointerH,
+      -pointerW * 0.68,
+      2,
+      0,
+      -pointerW * 0.48,
+      pointerW * 0.68,
+      2,
     ]);
     this.pointerGfx.endFill();
 

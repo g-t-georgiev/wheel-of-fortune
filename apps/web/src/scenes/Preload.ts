@@ -135,9 +135,15 @@ export default class Preload extends Scene {
 
     this.emblemContainer.position.set(cx, cy - 82);
     this.titleText.position.set(cx, cy + 4);
-    this.titleText.style.fontSize = Math.max(24, Math.min(40, Math.round(this.viewportWidth * 0.056)));
+    this.titleText.style.fontSize = Math.max(
+      24,
+      Math.min(40, Math.round(this.viewportWidth * 0.056))
+    );
     this.subtitleText.position.set(cx, cy + 42);
-    this.subtitleText.style.fontSize = Math.max(12, Math.min(15, Math.round(this.viewportWidth * 0.022)));
+    this.subtitleText.style.fontSize = Math.max(
+      12,
+      Math.min(15, Math.round(this.viewportWidth * 0.022))
+    );
 
     this.startButtonContainer.position.set(cx, cy + 106);
   }

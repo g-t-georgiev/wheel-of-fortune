@@ -1,8 +1,4 @@
-import {
-  SpinActionRegistry,
-  SpinStateId,
-  type SpinContext,
-} from './SpinActions';
+import { SpinActionRegistry, SpinStateId, type SpinContext } from './SpinActions';
 import { SpinAnticipationState } from './spinStates/SpinAnticipationState';
 import { SpinDelayState } from './spinStates/SpinDelayState';
 import { SpinStartState } from './spinStates/SpinStartState';

@@ -59,8 +59,7 @@ export class GameUI {
 
     if (snapshot.freeSpinsActive) {
       this.refs.freeSpinsBanner.hidden = false;
-      this.refs.freeSpinsBanner.textContent =
-        `Free Spins Active · ${snapshot.freeSpinsRemaining} remaining · Bonus Total: ${formatCurrency(snapshot.freeSpinsTotalWon)}`;
+      this.refs.freeSpinsBanner.textContent = `Free Spins Active · ${snapshot.freeSpinsRemaining} remaining · Bonus Total: ${formatCurrency(snapshot.freeSpinsTotalWon)}`;
     } else {
       this.refs.freeSpinsBanner.hidden = true;
     }

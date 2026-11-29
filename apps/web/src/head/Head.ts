@@ -204,18 +204,21 @@ export class Head {
         });
       }),
 
-      emitter.on('game:spinStart', (payload: { isFreeSpin: boolean; freeSpinsRemaining: number }) => {
-        const isAuto = payload.isFreeSpin || this.snapshot.freeSpinsActive;
-        this.patch({
-          state: isAuto ? HeadState.AUTO_PLAY : HeadState.SPINNING,
-          freeSpinsRemaining: payload.freeSpinsRemaining,
-          statusMessage: isAuto ? 'Free Spin in progress...' : 'Spinning the wheel...',
-          statusTone: 'accent',
-          canSpin: false,
-          canReset: false,
-          spinButtonLabel: isAuto ? `Auto Spin (${payload.freeSpinsRemaining})` : 'Spinning...',
-        });
-      }),
+      emitter.on(
+        'game:spinStart',
+        (payload: { isFreeSpin: boolean; freeSpinsRemaining: number }) => {
+          const isAuto = payload.isFreeSpin || this.snapshot.freeSpinsActive;
+          this.patch({
+            state: isAuto ? HeadState.AUTO_PLAY : HeadState.SPINNING,
+            freeSpinsRemaining: payload.freeSpinsRemaining,
+            statusMessage: isAuto ? 'Free Spin in progress...' : 'Spinning the wheel...',
+            statusTone: 'accent',
+            canSpin: false,
+            canReset: false,
+            spinButtonLabel: isAuto ? `Auto Spin (${payload.freeSpinsRemaining})` : 'Spinning...',
+          });
+        }
+      ),
 
       emitter.on('game:spinAnticipation', (spin: SpinResult | null) => {
         if (!spin) return;

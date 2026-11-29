@@ -40,12 +40,7 @@ export function drawSectorIcon(
     // Stylized lightning / 2X diamond badge
     gfx.beginFill('#064E3B', 0.9);
     gfx.lineStyle(1.5, '#ECFDF5', 0.95);
-    gfx.poly([
-      x, y - s * 0.85,
-      x + s * 0.75, y,
-      x, y + s * 0.85,
-      x - s * 0.75, y,
-    ]);
+    gfx.poly([x, y - s * 0.85, x + s * 0.75, y, x, y + s * 0.85, x - s * 0.75, y]);
     gfx.endFill();
     gfx.beginFill('#FDE047', 1);
     gfx.star(x, y, 4, s * 0.42, s * 0.18);
@@ -62,11 +57,16 @@ export function drawSectorIcon(
     gfx.beginFill(amount >= 5000 ? '#38BDF8' : '#A7F3D0', 0.95);
     gfx.lineStyle(1.4, '#FFFFFF', 0.9);
     gfx.poly([
-      x - w * 0.55, y - h * 0.65,
-      x + w * 0.55, y - h * 0.65,
-      x + w, y - h * 0.1,
-      x, y + h,
-      x - w, y - h * 0.1,
+      x - w * 0.55,
+      y - h * 0.65,
+      x + w * 0.55,
+      y - h * 0.65,
+      x + w,
+      y - h * 0.1,
+      x,
+      y + h,
+      x - w,
+      y - h * 0.1,
     ]);
     gfx.endFill();
     gfx.lineStyle(1, 'rgba(255,255,255,0.6)', 1);

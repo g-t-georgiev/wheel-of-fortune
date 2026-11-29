@@ -12,7 +12,7 @@ export class SpinWithDataState extends SpinState {
       const twoPi = Math.PI * 2;
       const sectorAngle = twoPi / ctx.sectorsCount;
       const desiredMod =
-        ((-Math.PI / 2 - ctx.spinResult.sectorIdx * sectorAngle) % twoPi + twoPi) % twoPi;
+        (((-Math.PI / 2 - ctx.spinResult.sectorIdx * sectorAngle) % twoPi) + twoPi) % twoPi;
       const subtleJitter = (Math.random() - 0.5) * sectorAngle * 0.34;
       ctx.targetAngle = (desiredMod + subtleJitter + twoPi) % twoPi;
     }

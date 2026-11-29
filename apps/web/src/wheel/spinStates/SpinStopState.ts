@@ -31,7 +31,7 @@ export class SpinStopState extends SpinState {
     // Scale settle duration proportionally to angular distance & entry velocity
     const baseDuration = ctx.anticipationConfig.stopSettleDurationMs;
     const entryVel = Math.max(2.5, ctx.angularVelocity);
-    const estimatedDuration = (3 * deltaToTarget) / entryVel * 1000;
+    const estimatedDuration = ((3 * deltaToTarget) / entryVel) * 1000;
     this.durationMs = Math.max(baseDuration, Math.min(2400, estimatedDuration));
   }
 

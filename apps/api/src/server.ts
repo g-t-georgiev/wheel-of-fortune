@@ -64,7 +64,9 @@ async function bootstrap(): Promise<void> {
   }
 
   app.listen(port, host, () => {
-    console.log(`[wheel-api] Server listening at http://${host}:${port} (${isProd ? 'production' : 'development'})`);
+    console.log(
+      `[wheel-api] Server listening at http://${host}:${port} (${isProd ? 'production' : 'development'})`
+    );
   });
 }
 

@@ -102,10 +102,7 @@ export class Client implements ClientWrapper {
     }
   }
 
-  private executeLocal<T extends RequestType>(
-    type: T,
-    sessionId: string
-  ): RoundResponseData<T> {
+  private executeLocal<T extends RequestType>(type: T, sessionId: string): RoundResponseData<T> {
     if (!this.localEngine) {
       this.localEngine = new GameEngine();
     }
